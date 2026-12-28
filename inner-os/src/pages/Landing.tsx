@@ -1,0 +1,75 @@
+import { useEffect } from 'react'
+import { highlights, photos, profile } from '../data/content'
+import Emphasize from '../components/Emphasize'
+import ExperienceTimeline from '../components/ExperienceTimeline'
+import PhotoGrid from '../components/PhotoGrid'
+import SkillList from '../components/SkillList'
+
+const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+
+export default function Landing({ focusJob }: { focusJob?: string | null }) {
+  // scroll to (and briefly highlight) a job opened from the About page
+  useEffect(() => {
+    if (!focusJob) return
+    const el = document.querySelector<HTMLElement>(`.pf-xp-item[data-org*="${focusJob.toLowerCase()}"]`)
+    if (!el) return
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    el.classList.add('is-spotlit')
+    const t = setTimeout(() => el.classList.remove('is-spotlit'), 1800)
+    return () => clearTimeout(t)
+  }, [focusJob])
+
+  return (
+    <div className="pf-page pf-page-wide">
+      <section className="pf-hero">
+        <div className="pf-hero-text">
+          <h1 className="pf-display">
+            Hi, I'm <span className="pf-accent">{profile.name.split(' ')[0]}</span>
+          </h1>
+          <div className="pf-role-row">
+            {profile.roles.map((r) => (
+              <span className="pf-role" key={r}>{r}</span>
+            ))}
+          </div>
+          <ul className="pf-highlights">
+            {highlights.map((h) => (
+              <li key={h.text}>
+                <span className="pf-logo-tile">
+                  <img src={h.logo} alt="" />
+                </span>
+                <span>
+                  <span className="pf-hl-year">{h.year}</span> <Emphasize text={h.text} />
+                  {h.org && (
+                    <>
+                      {' '}@ <strong>{h.org}</strong>
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="pf-actions">
+            <a className="pf-btn pf-btn-primary" href="/inner-os/resume.pdf" target="_blank" rel="noreferrer">
+              View resume
+            </a>
+            <button className="pf-btn" onClick={() => scrollTo('experience')}>
+              See my work
+            </button>
+          </div>
+        </div>
+        <PhotoGrid photos={photos} />
+      </section>
+
+      <section className="pf-section" id="experience">
+        <h2 className="pf-h2">Where I've <em>worked</em></h2>
+        <ExperienceTimeline />
+      </section>
+
+      <section className="pf-section" id="skills">
+        <h2 className="pf-h2">What I <em>work with</em></h2>
+        <SkillList />
+      </section>
+    </div>
+  )
+}
