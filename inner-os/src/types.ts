@@ -1,4 +1,5 @@
-export type PageId = 'home' | 'about' | 'projects' | 'contact'
+
+export type PageId = 'home' | 'projects' | 'contact'
 
 export type AppId = 'showcase' | 'vscode' | 'search' | 'terminal' | 'credits'
 
@@ -19,5 +20,5 @@ export interface WindowState {
   z: number
   minimized: boolean
   maximized: boolean
-  moved?: boolean // true once the visitor drags it, so we stop re-centring it
+  moved?: boolean
 }

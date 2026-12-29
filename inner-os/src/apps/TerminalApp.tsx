@@ -4,23 +4,23 @@ import type { AppId } from '../types'
 
 type Line = { kind: 'in' | 'out' | 'head' | 'dim' | 'para'; text: string }
 
-const PROMPT = 'jevan@desk ~ %'
+const PROMPT = 'kasmya@portfolio ~ %'
 
 const COMMANDS = [
-  'help', 'whoisjevan', 'experience', 'education',
+  'help', 'whoiskasmya', 'experience', 'education',
   'skills', 'projects', 'contact', 'resume', 'open',
   'date', 'clear', 'ls', 'sudo',
 ]
 
 /* the version I would actually say out loud, about a minute */
 const SUMMARY = [
-  'I build the infrastructure that machine learning actually runs on. I care as much about whether a system holds up under load as whether the model is clever.',
-  'I studied data science at Simon Fraser. In 2024 I spent a summer with the AWS Solution Architect team, deploying serverless services across more than thirty regions. Last year I moved into production engineering with Meta through Major League Hacking, containerizing deployments and standing up monitoring so the whole system could be watched in real time.',
-  'In January I start my Master of Science in Data Science at Georgia Tech. What I want next is applied machine learning that has to survive real traffic and real users, not just a clean dataset.',
+  'I am a Computer Science and Engineering student specialising in AI/ML at Manipal University Jaipur.',
+  'I build AI-assisted applications, security tools and full-stack software. Selected projects include an AI Cosmetic Recommendation System, WebAudit, an API Security Analyzer and Fragrance Market Intelligence.',
+  'My recent highlights include Best Research Poster Presentation at IC5G 2026, Rank 9 in HackOcean 2026, and Best UI/UX Design at the STELLAR Hackathon.',
 ]
 
 const banner: Line[] = [
-  { kind: 'head', text: "Welcome to Jevan's Terminal" },
+  { kind: 'head', text: "Welcome to Kasmya's Terminal" },
   { kind: 'dim', text: "type 'help' to see the available commands" },
 ]
 
@@ -53,7 +53,7 @@ export default function TerminalApp({ onOpen }: { onOpen: (id: AppId) => void })
       case 'help':
         say(
           { kind: 'head', text: 'commands' },
-          { kind: 'out', text: '  whoisjevan   a short summary of who I am' },
+          { kind: 'out', text: '  whoiskasmya   a short summary of who I am' },
           { kind: 'out', text: '  experience   roles I have held' },
           { kind: 'out', text: '  education    my educational background' },
           { kind: 'out', text: '  skills       languages, frameworks and tools' },
@@ -68,7 +68,8 @@ export default function TerminalApp({ onOpen }: { onOpen: (id: AppId) => void })
         )
         break
 
-      case 'whoisjevan':
+      case 'whoiskasmya':
+      case 'about':
         say(
           { kind: 'head', text: profile.name },
           { kind: 'dim', text: profile.title },
@@ -78,6 +79,9 @@ export default function TerminalApp({ onOpen }: { onOpen: (id: AppId) => void })
 
       case 'experience':
       case 'work':
+        if (!experience.length) {
+          say({ kind: 'dim', text: 'No professional experience has been added here yet.' })
+        }
         experience.forEach((e) => {
           say(
             { kind: 'head', text: `${e.role} @ ${e.company}` },
@@ -126,8 +130,7 @@ export default function TerminalApp({ onOpen }: { onOpen: (id: AppId) => void })
         break
 
       case 'resume':
-        window.open('/inner-os/resume.pdf', '_blank', 'noopener')
-        say({ kind: 'out', text: 'opening resume.pdf…' })
+        say({ kind: 'out', text: `Request my latest resume at ${profile.email}` })
         break
 
       case 'open': {

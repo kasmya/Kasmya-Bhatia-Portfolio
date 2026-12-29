@@ -116,7 +116,7 @@ export default class MonitorScreen extends EventEmitter {
         const frame = document.createElement('iframe');
         frame.src = '/inner-os/index.html';
         frame.id = 'fullscreen-screen';
-        frame.title = 'JevanOS';
+        frame.title = 'KasmyaOS';
         frame.style.position = 'fixed';
         frame.style.top = '0';
         frame.style.left = '0';
@@ -301,7 +301,7 @@ export default class MonitorScreen extends EventEmitter {
         iframe.className = 'jitter';
         iframe.id = 'computer-screen';
         iframe.frameBorder = '0';
-        iframe.title = 'JevanOS';
+        iframe.title = 'KasmyaOS';
 
         // Add iframe to container
         container.appendChild(iframe);

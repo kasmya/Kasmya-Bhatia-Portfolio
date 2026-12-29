@@ -1,29 +1,18 @@
-# Jevan Bhatti - Portfolio
+# Kasmya Bhatia | Portfolio
 
-My personal portfolio website.
+A personal portfolio built with React, TypeScript and a desktop-style interface.
 
-<br>
-
-To setup a dev environment:
+## Run locally
 
 ```bash
-# Clone the repository
-
-# Install dependencies 
-npm i
-
-# Run the local dev server
+npm install
 npm run dev
 ```
 
-To serve a production build:
+## Production build
 
 ```bash
-# Install dependencies if not already done - 'npi i'
-
-# Build for production
 npm run build
-
-# Serve the build using express
-npm start
 ```
+
+This repository is being edited locally.

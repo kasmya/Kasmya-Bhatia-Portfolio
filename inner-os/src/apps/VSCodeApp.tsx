@@ -5,23 +5,13 @@ import editorWorker from 'monaco-editor/editor/editor.worker.js?worker'
 import tsWorker from 'monaco-editor/language/typescript/ts.worker.js?worker'
 import cssWorker from 'monaco-editor/language/css/css.worker.js?worker'
 
-/* Real files. RED SEA is the cmd-f team project, pulled from the repo it lives
-   in. The .tsx is a piece of this very site. */
-import rsReadme from '../data/code/redsea/README.md?raw'
-import rsApp from '../data/code/redsea/app.py?raw'
-import rsMap from '../data/code/redsea/Map.js?raw'
-import rsSafety from '../data/code/redsea/WomenSafety.js?raw'
-import spReadme from '../data/code/spear/README.md?raw'
-import spPipeline from '../data/code/spear/pipeline.py?raw'
-import spApp from '../data/code/spear/app.py?raw'
-import knReadme from '../data/code/kilns/README.md?raw'
-import knTrain from '../data/code/kilns/train_model.py?raw'
-import esReadme from '../data/code/esports/README.md?raw'
-import esPregame from '../data/code/esports/pregame.R?raw'
-import igReadme from '../data/code/instagram/README.md?raw'
-import igClean from '../data/code/instagram/make_post_cleandata.py?raw'
-import igEda from '../data/code/instagram/EDA_cleandata.py?raw'
-import igAnalyze from '../data/code/instagram/analyze_cleandata.py?raw'
+/* Kasmya's selected GitHub projects */
+import cosmeticReadme from '../data/code/kasmya/cosmetic/README.md?raw'
+import webauditReadme from '../data/code/kasmya/webaudit/README.md?raw'
+import apiReadme from '../data/code/kasmya/api-security/README.md?raw'
+import fragranceReadme from '../data/code/kasmya/fragrance/README.md?raw'
+import customerReadme from '../data/code/kasmya/customer-analysis/README.md?raw'
+import eviReadme from '../data/code/kasmya/evi/README.md?raw'
 
 self.MonacoEnvironment = {
   getWorker(_: unknown, label: string) {
@@ -46,141 +36,12 @@ interface FolderNode {
 type Node = FileNode | FolderNode
 
 const TREE: Node[] = [
-  {
-    kind: 'folder',
-    name: 'red-sea',
-    children: [
-      {
-        kind: 'file',
-        name: 'README.md',
-        path: '~/portfolio/red-sea/README.md',
-        lang: 'markdown',
-        code: rsReadme,
-      },
-      {
-        kind: 'file',
-        name: 'app.py',
-        path: '~/portfolio/red-sea/backend/app.py',
-        lang: 'python',
-        code: rsApp,
-      },
-      {
-        kind: 'file',
-        name: 'Map.js',
-        path: '~/portfolio/red-sea/frontend/pages/Map.js',
-        lang: 'javascript',
-        code: rsMap,
-      },
-      {
-        kind: 'file',
-        name: 'WomenSafety.js',
-        path: '~/portfolio/red-sea/frontend/pages/WomenSafety.js',
-        lang: 'javascript',
-        code: rsSafety,
-      },
-    ],
-  },
-  {
-    kind: 'folder',
-    name: 'spear',
-    children: [
-      {
-        kind: 'file',
-        name: 'README.md',
-        path: '~/portfolio/spear/README.md',
-        lang: 'markdown',
-        code: spReadme,
-      },
-      {
-        kind: 'file',
-        name: 'pipeline.py',
-        path: '~/portfolio/spear/pipeline.py',
-        lang: 'python',
-        code: spPipeline,
-      },
-      {
-        kind: 'file',
-        name: 'app.py',
-        path: '~/portfolio/spear/webapp/app.py',
-        lang: 'python',
-        code: spApp,
-      },
-    ],
-  },
-  {
-    kind: 'folder',
-    name: 'brick-kilns',
-    children: [
-      {
-        kind: 'file',
-        name: 'README.md',
-        path: '~/portfolio/brick-kilns/README.md',
-        lang: 'markdown',
-        code: knReadme,
-      },
-      {
-        kind: 'file',
-        name: 'train_model.py',
-        path: '~/portfolio/brick-kilns/train_model.py',
-        lang: 'python',
-        code: knTrain,
-      },
-    ],
-  },
-  {
-    kind: 'folder',
-    name: 'esports',
-    children: [
-      {
-        kind: 'file',
-        name: 'README.md',
-        path: '~/portfolio/esports/README.md',
-        lang: 'markdown',
-        code: esReadme,
-      },
-      {
-        kind: 'file',
-        name: 'pregame.R',
-        path: '~/portfolio/esports/pregame.R',
-        lang: 'r',
-        code: esPregame,
-      },
-    ],
-  },
-  {
-    kind: 'folder',
-    name: 'instagram',
-    children: [
-      {
-        kind: 'file',
-        name: 'README.md',
-        path: '~/portfolio/instagram/README.md',
-        lang: 'markdown',
-        code: igReadme,
-      },
-      {
-        kind: 'file',
-        name: 'make_post_cleandata.py',
-        path: '~/portfolio/instagram/make_post_cleandata.py',
-        lang: 'python',
-        code: igClean,
-      },
-      {
-        kind: 'file',
-        name: 'EDA_cleandata.py',
-        path: '~/portfolio/instagram/EDA_cleandata.py',
-        lang: 'python',
-        code: igEda,
-      },
-      {
-        kind: 'file',
-        name: 'analyze_cleandata.py',
-        path: '~/portfolio/instagram/analyze_cleandata.py',
-        lang: 'python',
-        code: igAnalyze,
-      },
-    ],
-  },
+ { kind: 'folder', name: 'ai-cosmetic-recommendation-system', children: [{ kind: 'file', name: 'README.md', path: '~/portfolio/ai-cosmetic-recommendation-system/README.md', lang: 'markdown', code: cosmeticReadme }] },
+ { kind: 'folder', name: 'webaudit', children: [{ kind: 'file', name: 'README.md', path: '~/portfolio/webaudit/README.md', lang: 'markdown', code: webauditReadme }] },
+ { kind: 'folder', name: 'api-security-analyzer', children: [{ kind: 'file', name: 'README.md', path: '~/portfolio/api-security-analyzer/README.md', lang: 'markdown', code: apiReadme }] },
+ { kind: 'folder', name: 'fragrance-market-intelligence', children: [{ kind: 'file', name: 'README.md', path: '~/portfolio/fragrance-market-intelligence/README.md', lang: 'markdown', code: fragranceReadme }] },
+ { kind: 'folder', name: 'customer-behaviour-analysis', children: [{ kind: 'file', name: 'README.md', path: '~/portfolio/customer-behaviour-analysis/README.md', lang: 'markdown', code: customerReadme }] },
+ { kind: 'folder', name: 'evi', children: [{ kind: 'file', name: 'README.md', path: '~/portfolio/evi/README.md', lang: 'markdown', code: eviReadme }] },
 ]
 
 const flatten = (nodes: Node[]): FileNode[] =>
@@ -249,14 +110,14 @@ export default function VSCodeApp() {
   const editor = useRef<monaco.editor.IStandaloneCodeEditor | null>(null)
   const [openTabs, setOpenTabs] = useState<string[]>([FILES[0].path])
   const [active, setActive] = useState(FILES[0].path)
-  const [expanded, setExpanded] = useState<string[]>(['red-sea'])
+  const [expanded, setExpanded] = useState<string[]>(['ai-cosmetic-recommendation-system'])
 
   const file = useMemo(() => FILES.find((f) => f.path === active) ?? FILES[0], [active])
   const isDoc = file.lang === 'markdown'
 
   useEffect(() => {
     if (!host.current) return
-    monaco.editor.defineTheme('jevan-pink', {
+    monaco.editor.defineTheme('kasmya-pink', {
       base: 'vs',
       inherit: true,
       rules: [
@@ -289,7 +150,7 @@ export default function VSCodeApp() {
     editor.current = monaco.editor.create(host.current, {
       value: FILES[0].code,
       language: FILES[0].lang,
-      theme: 'jevan-pink',
+      theme: 'kasmya-pink',
       fontSize: 12.5,
       fontFamily: "'Space Mono', ui-monospace, monospace",
       lineHeight: 21,
@@ -353,7 +214,7 @@ export default function VSCodeApp() {
         {/* sidebar */}
         <div className="vsc-side">
           <div className="vsc-side-head">Explorer</div>
-          <div className="vsc-workspace">JEVAN-WORKSPACE</div>
+          <div className="vsc-workspace">KASMYA-PORTFOLIO</div>
 
           <div className="vsc-tree">
               {TREE.map((n) =>

@@ -1,7 +1,3 @@
-/* Jevan's frame, sliced so it fits any window shape without dead space.
-   The cuts fall on stretches of the ornament that are dead straight, so the
-   only thing that ever stretches is a plain line — every scroll, sparkle and
-   the heart keep their exact proportions. */
 
 const SRC_W = 1920
 const SRC_H = 1080

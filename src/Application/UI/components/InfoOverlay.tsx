@@ -5,8 +5,8 @@ interface InfoOverlayProps {
     visible: boolean;
 }
 
-const NAME_TEXT = 'Jevan Bhatti';
-const TITLE_TEXT = 'Welcome to my desk';
+const NAME_TEXT = 'Kasmya Bhatia';
+const TITLE_TEXT = "Welcome to my desk";
 const MULTIPLIER = 1;
 
 const InfoOverlay: React.FC<InfoOverlayProps> = ({ visible }) => {

@@ -2,44 +2,21 @@ export default function CreditsApp() {
   return (
     <div className="credits-app">
       <h1 className="credits-title">Credits</h1>
-
       <section className="credits-card">
-        <p className="credits-label">This version</p>
-        <p>
-          I built this whole desktop from scratch. Here&rsquo;s what&rsquo;s on it:
-        </p>
+        <p className="credits-label">This portfolio</p>
+        <p>This is Kasmya Bhatia's portfolio. The profile, projects, education and links have been adapted for this version.</p>
         <ul className="credits-list">
-          <li><b>My Portfolio</b> - where you can learn about me and my work</li>
-          <li><b>Safari</b> - where you can search</li>
-          <li><b>VS Code</b> - actual code from projects like RED SEA and SPEAR</li>
-          <li><b>Terminal</b> - a real-life terminal (type <b>help</b>)</li>
-          <li><b>Credits</b> - who built this website and how</li>
+          <li><b>Portfolio</b> - profile, projects and skills</li>
+          <li><b>Safari</b> - GitHub and LinkedIn shortcuts</li>
+          <li><b>VS Code</b> - selected GitHub project summaries</li>
+          <li><b>Terminal</b> - interactive portfolio commands</li>
         </ul>
-        <p>
-          I also restyled the 3D room around it, turning the computer pink and putting my own
-          resume on the desk. Every word on this site is mine.
-        </p>
-        <p className="credits-tech">
-          Three.js · React · TypeScript · Vite · Monaco Editor · webpack
-        </p>
+        <p className="credits-tech">Three.js · React · TypeScript · Monaco Editor · webpack</p>
       </section>
-
       <section className="credits-card quiet">
-        <p className="credits-label">Built on</p>
-        <p>
-          The 3D scene began as <b>Henry Heffernan</b>&rsquo;s open source
-          portfolio, released under the MIT licence. The Three.js application,
-          the shaders and the camera system are his.
-        </p>
-        <ul className="credits-list">
-          <li><b>Mickael Boitte</b>, computer model</li>
-          <li><b>Sean Nicolas</b>, environment models</li>
-          <li><b>Henry Heffernan</b>, texturing and UVs</li>
-        </ul>
-        <p className="credits-small">Copyright 2024 Henry Heffernan</p>
-        <p className="credits-small">
-          Thank you for open sourcing it. This site would not exist otherwise.
-        </p>
+        <p className="credits-label">Original work and attribution</p>
+        <p>This website adapts an existing desktop-style portfolio created by Jevan Bhatti. The original project also credits Henry Heffernan, Mickael Boitte and Sean Nicolas for contributions to the 3D scene.</p>
+        <p className="credits-small">Attribution is retained here. Verify the original project's licence and permissions before publishing a derivative version.</p>
       </section>
     </div>
   )

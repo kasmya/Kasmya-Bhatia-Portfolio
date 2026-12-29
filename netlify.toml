@@ -1,9 +1,0 @@
-# Netlify builds the 3D site with webpack; the inner OS is prebuilt into static/inner-os
-# (run `npm run build` inside inner-os/ before pushing) and copied into public/.
-[build]
-  base = "/"
-  command = "npm run build"
-  publish = "public"
-
-[build.environment]
-  NODE_VERSION = "20"

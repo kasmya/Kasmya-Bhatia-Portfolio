@@ -1,19 +1,22 @@
+
 import { useEffect, useRef } from 'react'
 
-export type WallpaperId = 'barbie' | 'marble'
+export type WallpaperId = 'barbie' | 'marble' | 'kasmya'
 
 export const WALLPAPERS: { id: WallpaperId; name: string }[] = [
   { id: 'barbie', name: 'Stand Out' },
   { id: 'marble', name: 'Pastel Marble' },
+  { id: 'kasmya', name: 'Kasmya Landscape' },
 ]
 
-/* ---------- tiny seeded value-noise / fBm ---------- */
 const hash = (x: number, y: number, s: number) => {
   let n = (x * 374761393 + y * 668265263 + s * 1274126177) | 0
   n = (n ^ (n >> 13)) * 1274126177
   return ((n ^ (n >> 16)) >>> 0) / 4294967295
 }
+
 const smooth = (t: number) => t * t * (3 - 2 * t)
+
 const vnoise = (x: number, y: number, s: number) => {
   const xi = Math.floor(x), yi = Math.floor(y)
   const xf = x - xi, yf = y - yi
@@ -22,6 +25,7 @@ const vnoise = (x: number, y: number, s: number) => {
   const c = hash(xi, yi + 1, s), d = hash(xi + 1, yi + 1, s)
   return a * (1 - u) * (1 - v) + b * u * (1 - v) + c * (1 - u) * v + d * u * v
 }
+
 const fbm = (x: number, y: number, s: number, oct = 5) => {
   let sum = 0, amp = 0.5, f = 1
   for (let i = 0; i < oct; i++) {
@@ -34,15 +38,23 @@ const fbm = (x: number, y: number, s: number, oct = 5) => {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 type RGB = [number, number, number]
+
 const ramp = (stops: { p: number; c: RGB }[], t: number): RGB => {
   t = Math.max(0, Math.min(1, t))
+
   for (let i = 0; i < stops.length - 1; i++) {
     const A = stops[i], B = stops[i + 1]
+
     if (t >= A.p && t <= B.p) {
       const k = (t - A.p) / (B.p - A.p || 1)
-      return [lerp(A.c[0], B.c[0], k), lerp(A.c[1], B.c[1], k), lerp(A.c[2], B.c[2], k)]
+      return [
+        lerp(A.c[0], B.c[0], k),
+        lerp(A.c[1], B.c[1], k),
+        lerp(A.c[2], B.c[2], k),
+      ]
     }
   }
+
   return stops[stops.length - 1].c
 }
 
@@ -52,6 +64,7 @@ export default function Wallpaper({ variant }: { variant: WallpaperId }) {
   useEffect(() => {
     const cv = ref.current
     if (!cv) return
+
     const ctx = cv.getContext('2d')
     if (!ctx) return
 
@@ -64,10 +77,14 @@ export default function Wallpaper({ variant }: { variant: WallpaperId }) {
       const w = cv.clientWidth || 800
       const h = cv.clientHeight || 600
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
+
       cv.width = w * dpr
       cv.height = h * dpr
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, w, h)
+
+      // Leave the canvas transparent for the landscape image.
+      if (variant === 'kasmya') return
 
       if (variant === 'barbie') {
         ctx.fillStyle = '#fdeaf1'
@@ -75,20 +92,33 @@ export default function Wallpaper({ variant }: { variant: WallpaperId }) {
 
         const light = '#f2a3c6'
         const dark = '#ee78ab'
-        const font = (px: number) => `600 ${px}px Fredoka, 'Trebuchet MS', sans-serif`
+        const font = (px: number) =>
+          `600 ${px}px Fredoka, 'Trebuchet MS', sans-serif`
+
         ctx.textBaseline = 'alphabetic'
 
-        // "why fit in when you were born to" in soft pink, then an underlined "stand out?"
-        const drawLine = (head: string, tail: string, left: number, width: number, y: number, size: number) => {
+        const drawLine = (
+          head: string,
+          tail: string,
+          left: number,
+          width: number,
+          y: number,
+          size: number,
+        ) => {
           ctx.font = font(size)
+
           const wHead = ctx.measureText(head).width
           const wTail = ctx.measureText(tail).width
           const x = left + (width - (wHead + wTail)) / 2
+
           ctx.fillStyle = light
           ctx.fillText(head, x, y)
+
           if (!tail) return
+
           ctx.fillStyle = dark
           ctx.fillText(tail, x + wHead, y)
+
           ctx.strokeStyle = dark
           ctx.lineWidth = Math.max(1, size * 0.06)
           ctx.beginPath()
@@ -101,19 +131,20 @@ export default function Wallpaper({ variant }: { variant: WallpaperId }) {
           const size = Math.max(15, Math.round(Math.min(w * 0.03, h * 0.055)))
           drawLine('why fit in when you were born to ', 'stand out?', 0, w, h / 2, size)
         } else {
-          // phones: two lines, kept clear of the desktop icons on the left
           const left = 96
           const width = w - left - 12
+
           ctx.font = font(20)
           const widest = ctx.measureText('you were born to stand out?').width
           const size = Math.max(12, Math.min(20, Math.floor((20 * width) / widest)))
+
           drawLine('why fit in when', '', left, width, h / 2 - size * 0.7, size)
           drawLine('you were born to ', 'stand out?', left, width, h / 2 + size * 0.7, size)
         }
+
         return
       }
 
-      // pastel marble: domain-warped fBm, then gold flecks
       const sc = 0.32
       const bw = Math.max(2, Math.round(w * sc))
       const bh = Math.max(2, Math.round(h * sc))
@@ -137,10 +168,15 @@ export default function Wallpaper({ variant }: { variant: WallpaperId }) {
           const q2 = fbm(u + 3.1, v + 1.7, 23)
           const r1 = fbm(u + 4 * q1, v + 4 * q2, 37)
           let t = fbm(u + 4 * r1, v + 4 * r1 * 0.6, 51)
+
           t = Math.min(1, Math.max(0, (t - 0.18) / 0.62))
           const c = ramp(stops, t)
           const i = (y * bw + x) * 4
-          d[i] = c[0]; d[i + 1] = c[1]; d[i + 2] = c[2]; d[i + 3] = 255
+
+          d[i] = c[0]
+          d[i + 1] = c[1]
+          d[i + 2] = c[2]
+          d[i + 3] = 255
         }
       }
 
@@ -148,31 +184,62 @@ export default function Wallpaper({ variant }: { variant: WallpaperId }) {
       off.width = bw
       off.height = bh
       off.getContext('2d')!.putImageData(img, 0, 0)
+
       ctx.imageSmoothingEnabled = true
       ctx.drawImage(off, 0, 0, w, h)
 
       for (let i = 0; i < 900; i++) {
-        const x = rnd() * w, y = rnd() * h, r = rnd() * 1.6 + 0.4
+        const x = rnd() * w
+        const y = rnd() * h
+        const r = rnd() * 1.6 + 0.4
+
         ctx.globalAlpha = 0.25 + rnd() * 0.6
         ctx.fillStyle = rnd() < 0.5 ? '#e7bd63' : '#f6dfa6'
-        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill()
+        ctx.beginPath()
+        ctx.arc(x, y, r, 0, 6.3)
+        ctx.fill()
       }
+
       ctx.globalAlpha = 1
     }
 
-    document.fonts.load('600 28px Fredoka').catch(() => undefined).finally(render)
+    if (variant === 'barbie') {
+      document.fonts.load('600 28px Fredoka')
+        .catch(() => undefined)
+        .finally(render)
+    } else {
+      render()
+    }
 
     let to: number | undefined
+
     const onResize = () => {
       window.clearTimeout(to)
       to = window.setTimeout(render, 120)
     }
+
     window.addEventListener('resize', onResize)
+
     return () => {
       window.clearTimeout(to)
       window.removeEventListener('resize', onResize)
     }
   }, [variant])
 
-  return <canvas ref={ref} className="wallpaper" />
+  return (
+    <canvas
+      ref={ref}
+      className={`wallpaper wallpaper-${variant}`}
+      style={
+        variant === 'kasmya'
+          ? {
+              backgroundImage: "url('/inner-os/photos/kasmya-os-wallpaper.png')",
+              backgroundSize: 'cover',
+              backgroundPosition: 'center center',
+              backgroundRepeat: 'no-repeat',
+            }
+          : undefined
+      }
+    />
+  )
 }
